@@ -12,8 +12,8 @@ jobs:
       - name: Build Image
         run: docker compose build --no-cache
       - name: Stop Container
-        run: docker compose down || true
-        shell: bash
+        run: docker compose down
+        continue-on-error: true
       - name: Start Container
         run: docker compose up -d
       - name: Remove Unused Images
